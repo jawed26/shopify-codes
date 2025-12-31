@@ -1,0 +1,162 @@
+For Announcment Bar--
+
+{% when 'timer' %}
+  {% if settings.timer != blank %}
+    <div class="annoucement-timer_main-wrapper timer_main-wrapper {% if forloop.first %}is-selected{% endif %}">
+      {% if settings.text != blank %}
+        <div class="timer-text">
+          {{ settings.text }}
+        </div>
+      {% endif %}
+      <!-- Display the countdown timer in an element -->
+      <div id="timer_main" class="timer_main"></div>
+      {% if settings.afte_timer_text != blank %}
+        <div class="timer-text">
+          {{ settings.afte_timer_text }}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+
+================== For Cart Drawer =========================
+
+{% if settings.timer != blank %}
+  <div class="cart-timer_main-wrapper timer_main-wrapper">
+    {% if settings.text != blank %}
+      <div class="timer-text">
+        {{ settings.text }}
+      </div>
+    {% endif %}
+    <!-- Display the countdown timer in an element -->
+    <div id="timer_main" class="timer_main productinfo_timerwp"></div>
+    {% if settings.afte_timer_text != blank %}
+      <div class="timer-text">
+        {{ settings.afte_timer_text }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+
+======================== For PDP ======================
+
+{%- when 'timer' -%} 
+  {% if settings.timer != blank %}
+    <div class="product-timer_main-wrapper timer_main-wrapper">
+      {% if settings.text != blank %}
+        <div class="timer-text">
+          {{ settings.text }}
+        </div>
+      {% endif %}
+      <!-- Display the countdown timer in an element -->
+      <div id="timer_main" class="timer_main productinfo_timerwp"></div>
+      {% if settings.afte_timer_text != blank %}
+        <div class="timer-text">
+          {{ settings.afte_timer_text }}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+
+========== Then Create a snippet file (timer-function.liquid) ===========
+
+<script>
+  // Set the date we're counting down to
+  var countDownDate = new Date('{{ settings.timer }}').getTime();
+
+  // Update the count down every 1 second
+  var x = setInterval(function () {
+    // Get today's date and time
+    var now = new Date().getTime();
+
+    // Find the distance between now and the count down date
+    var distance = countDownDate - now;
+
+    // Time calculations for days, hours, minutes and seconds
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    var days_content = '',
+      hours_content = '',
+      minutes_content = '',
+      seconds_content = '';
+    if (days > 0) {
+      days_content = `<div class="timer_item"><span class="timer_item-val"><span class="numval">${String(days).padStart(2,'0')}</span>D</span><span class="timer_item-saperation">:</span></div>`;
+    }
+    if (hours > 0) {
+      hours_content = `<div class="timer_item"><span class="timer_item-val"><span class="numval">${String(hours).padStart(2,'0')}</span>H</span><span class="timer_item-saperation">:</span></div>`;
+    }
+    minutes_content = `<div class="timer_item"><span class="timer_item-val"><span class="numval">${String(minutes).padStart(2,'0')}</span>M</span><span class="timer_item-saperation">:</span></div>`;
+    seconds_content = `<div class="timer_item"><span class="timer_item-val"><span class="numval">${String(seconds).padStart(2,'0')}</span>S</span><span class="timer_item-saperation"></span></div>`;
+    // Display the result in the element with id="demo"
+    $('.timer_main:not(.productinfo_timerwp)').each(function (index) {
+      $(this).html(`
+          ${days_content}
+          ${hours_content}
+          ${minutes_content}
+          ${seconds_content}
+        `);
+    });
+
+    var pdpdays_content = '',
+      pdphours_content = '',
+      pdpminutes_content = '',
+      pdpseconds_content = '';
+    if (days > 0) {
+      pdpdays_content = `<div class="timer_item"><span class="timer_item-val"><span class="numval">${String(days).padStart(2,'0')}</span><span class="unit-name">Days</span></span></div>`;
+    }
+    if (hours > 0) {
+      pdphours_content = `<div class="timer_item"><span class="timer_item-val"><span class="numval">${String(hours).padStart(2,'0')}</span><span class="unit-name">Hours</span></span></div>`;
+    }
+    pdpminutes_content = `<div class="timer_item"><span class="timer_item-val"><span class="numval">${String(minutes).padStart(2,'0')}</span><span class="unit-name">Minutes</span></span></div>`;
+    pdpseconds_content = `<div class="timer_item"><span class="timer_item-val"><span class="numval">${String(seconds).padStart(2,'0')}</span><span class="unit-name">Seconds</span></span></div>`;
+    
+    $('.timer_main.productinfo_timerwp').each(function (index) {
+      $(this).html(`
+          ${pdpdays_content}
+          ${pdphours_content}
+          ${pdpminutes_content}
+          ${pdpseconds_content}
+        `);
+    });
+
+    // If the count down is finished, write some text
+    if (distance < 0) {
+      clearInterval(x);
+      $('.timer_main-wrapper').hide();
+    }
+  }, 1000);
+</script>
+
+==================== Add this snippet into the Theme.liquid file =======================
+{% if settings.timer != blank %}
+    {% render 'timer-function' %}
+{% endif %}
+
+======================= Last add setting of timer in customizer globally =================
+{
+  "name": "Timer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "timer",
+      "label": "Timer",
+      "info": "Jan 5, 2025 15:37:25"
+    },
+    {
+      "type": "text",
+      "id": "afte_timer_text",
+      "label": "After Timer Text"
+    }
+  ]
+},
+
+
